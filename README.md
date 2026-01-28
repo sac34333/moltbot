@@ -1,608 +1,239 @@
-A new tool is capturing attention: Moltbot (formerly Clawdbot). It's an open-source, self-hosted AI agent with superpowers. 
+Moltbot: The Self-Hosted AI Digital Employee
 
+A new tool is capturing attention: Moltbot (formerly Clawdbot). It's an open-source, self-hosted AI agent with superpowers.
 
+Unlike most AI agents that simply provide details or explanations, Moltbot is a digital employee that lives on your server, remembers your preferences across apps, and operates even when you're offline.
 
-Most AI agents provides you details or explanantions. Moltbot is a digital employee that lives on your server, remembers your preferences across apps, and operates even when you're offline.
+Key Differences
 
+Runs Locally: Always-on using a Mac Mini, AWS Free Tier, or even an old laptop.
 
+Deep Connectivity: Connects to Telegram, WhatsApp, Discord, Notion, Slack, iMessage, and more.
 
-So this one is really different:
+LLM Agnostic: Connect to any major LLM provider, including free or self-hosted models.
 
+Persistent Memory: Automatically creates and saves memory to understand your long-term goals.
 
+Real-World Impact
 
-Runs locally (always-on using a Mac Mini or AWS Free Tier or even your old laptop)
+Within an hour of setup, users have reported Moltbot:
 
+Building task-tracking Kanban boards.
 
+Making phone reservations.
 
-Connects to Telegram, WhatsApp, Discord, Notion, Slack, iMessage and many more
+Planning its own server migration.
 
+These actions are possible due to its persistent memory, unrestricted system access, and autonomous decision-making.
 
+📋 Full Technical Checklist
 
-You can connect to any major LLM provider. You can even use free or self hosted ones
+[ ] Sign up for AWS Free Tier.
 
+[ ] Launch Ubuntu EC2 instance (t3.small recommended).
 
+[ ] SSH into your instance.
 
-Moltbot created and saves memory on its own, so it understands your needs and what you want to achieve
+[ ] Install Node.js 22+ via NodeSource.
 
+[ ] Install Moltbot via the automated curl script.
 
+[ ] Get an API key (Anthropic, OpenAI, or MiniMax).
 
-Real Impact I'm Seeing (all just using Slack, WhatsApp, Discord and Telegram): 
+[ ] Run the Setup Wizard to connect your first channel.
 
+[ ] Approve pairing for access via your chosen channel.
 
+[ ] Verify the Background Service (Port 18789).
 
-Within an hour of setup, users report it building task-tracking kanban boards, making phone reservations, and even planning its own server migration- none of which were pre-programmed. These actions are possible because of its persistent memory, unrestricted system access, and autonomous decision-making.
+[ ] Send a test message.
 
+[ ] Set up automated backups via Git and Cron.
 
+[ ] Enable Skills (Google Workspace, etc.).
 
+Before You Start
 
+AWS Account: Sign up here.
 
+SSH Client: Mac, Windows (PowerShell), or Linux.
 
+API Key: Anthropic (Claude), OpenAI, or MiniMax.
 
-I've put together a complete guide about how to get started. Let's dive in. 
+Time: 15-20 minutes.
 
+Recommended: A phone with WhatsApp, Telegram, or Discord for testing.
 
+🚀 Step 1: Launch Your AWS EC2 Instance
 
-Full Technical Checklist:
+Log in to the AWS Console.
 
+Navigate to EC2 > Launch Instance.
 
+Name: "Moltbot-Server".
 
-Sign up for AWS Free Tier (if not already)
+AMI: Search for "Ubuntu Server 22.04 LTS" (Free Tier eligible).
 
+Instance Type: Select t3.micro or t3.small (t3.small is recommended for better performance).
 
+Key Pair: Create a new RSA key pair named "moltbot-key" and download the .pem file.
 
-Launch Ubuntu EC2 instance (t3.small recommended)
+Network Settings: Allow SSH (port 22) from "My IP".
 
+Storage: 8GB (Default).
 
+Launch and note your Public IPv4 address.
 
-SSH into your instance.
+🔑 Step 2: Connect via SSH
 
+Open your terminal and navigate to your .pem file folder.
 
+A. Set File Permissions
 
-Install Node.js 22+ via NodeSource.
-
-
-
-Install Moltbot via the automated curl script.
-
-
-
-Get API key (Anthropic, OpenAI, or MiniMax).
-
-
-
-Run the Setup Wizard to connect your first channel (Telegram/Discord/WhatsApp).
-
-
-
-Approve pairing for your access via channel you just configured
-
-
-
-Verify the Background Service: The bot "Hatch" process starts the gateway automatically on Port 18789.
-
-
-
-Send a Test Message to your bot on your chosen messaging app.
-
-
-
-Set up Automated Backups via Git and Cron.
-
-
-
-Enable Skills: Activate the tools your agent needs (e.g., Google Workspace - Gmail, Calendar, Drive).
-
-Before You Start: Let's make sure you have everything ready. Required:
-
-
-
-An AWS account (Free Tier eligible: sign up at
-
-
-
-A computer to SSH from (Mac, Windows, or Linux)
-
-
-
-An API key from Anthropic (Claude), OpenAI, or MiniMax
-
-
-
-15-20 minutes of focused time
-
-
-
-Recommended:
-
-
-
-A phone with WhatsApp, Telegram, or Discord for channel testing
-
-
-
-Step 1: Sign Up and Launch Your AWS EC2 Instance (Free Tier)
-
-
-
-Maximize image
-
-Edit image
-
-Delete image
-
-
-
-AWS Plans
-
-Head to console.aws.amazon.com and log in (or sign up).
-
-
-
-Go to All services > Under Compute go to EC2 > Launch Instance.
-
-
-
-Name it something like "Moltbot-Server".
-
-
-
-Under Application and OS Images (AMI): Search for "Ubuntu Server 22.04 LTS" (free tier eligible).
-
-
-
-Instance Type: Select t3.micro (free tier-2 vCPU, 1GB RAM) or (free-tier t3.small-2 vCPU, 2GB RAM). I suggest t3.small for more use cases with Moltbot.
-
-
-
-Key Pair: Create a new one (RSA), name it "moltbot-key", download the .pem file (keep it safe!).
-
-
-
-Network Settings: Create security group: allow SSH (port 22) from "My IP" for security.
-
-
-
-Storage: Default 8GB is fine (free tier).
-
-
-
-Click Launch Instance. Wait 1 min for it to start.
-
-
-
-In EC2 Instances list, note your Public IPv4 address (e.g., 3.123.45.67).
-
-
-
-Step 2: Connect to Your Instance via SSH
-
-
-
-Open your Terminal (Mac/Linux) or PowerShell (Windows). Navigate to the folder where you saved your .pem file using cd (e.g., cd C:\\Users\\YourName\\Desktop\\Moltbot).
-
-
-
-A. Set File Permissions (Crucial)
-
-
-
-SSH requires your private key to be "protected" so other users on the computer cannot read it.
-
-
+Mac/Linux:
 
 chmod 400 moltbot-key.pem
 
-For Windows (PowerShell): Run these two lines to satisfy the SSH security check:
+
+Windows (PowerShell):
+
+icacls.exe .\moltbot-key.pem /reset
+icacls.exe .\moltbot-key.pem /inheritance:r /grant:r "$($env:username):(R)"
 
 
-
-icacls.exe .\\moltbot-key.pem /reset
-
-icacls.exe .\\moltbot-key.pem /inheritance:r /grant:r "$($env:username):(R)"
-
-B. Connect to the Server
-
-
-
-Run the following command, replacing <your-public-ip> with the IP address from your AWS console:
-
-
+B. Connect to Server
 
 ssh -i "moltbot-key.pem" ubuntu@<your-AWS-public-ip>
 
-Type "yes" to accept fingerprint.
 
+Pro-tip: Managing Memory (For t3.micro users)
 
-
-You're in! This is your free AWS cloud server.
-
-
-
-Pro-tip: Managing Memory (If using t3.micro)
-
-
-
-If you chose the t3.micro (1GB RAM), the bot might crash during npm install or when opening a browser. Run these commands to create a "Swap file" (virtual RAM) to prevent crashes:
-
-
+If you are using a 1GB RAM instance, create a Swap file to prevent crashes:
 
 sudo fallocate -l 2G /swapfile
-
 sudo chmod 600 /swapfile
-
 sudo mkswap /swapfile
-
 sudo swapon /swapfile
-
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 
-Step 3: Install Node.js and Moltbot
 
+🛠️ Step 3: Install Node.js and Moltbot
 
+Run these commands in order:
 
-Once you are logged into your Ubuntu server, you need to install Node.js 22 (required by Moltbot) and the bot itself. Run these commands in order:
+3a. Update Packages
 
-
-
-3a. Update packages on your Free server (recommended):
-
-
-
-sudo apt update \&\& sudo apt upgrade -y
-
+sudo apt update && sudo apt upgrade -y
 
 
 3b. Install Node.js 22
 
-
-
-Ubuntu 22.04 comes with an older version of Node. Use the official NodeSource setup:
-
-
-
-curl -fsSL https://deb.nodesource.com/setup\_22.x | sudo -E bash -
-
+curl -fsSL [https://deb.nodesource.com/setup_22.x](https://deb.nodesource.com/setup_22.x) | sudo -E bash -
 sudo apt-get install -y nodejs
-
-Verify: node --version (should show v22.x.x)
-
-
-
-Pro Tip: This takes ~2 mins; Node.js powers Moltbot's runtime.
-
+# Verify with: node --version
 
 
 3c. Install Moltbot
 
+curl -fsSL [https://molt.bot/install.sh](https://molt.bot/install.sh) | bash
+# Alternatively: npm install -g moltbot
 
 
-Just one command does eveything to install Moltbot
+3d. Model Selection
 
+Everyday tasks: MiniMax M2.1 ($10/mo Starter plan).
 
+Complex tasks: Anthropic Claude 3.5 Sonnet or Opus 4.5 recommended for long-context strength.
 
-Open your terminal and paste this:
+💬 Step 4: Connect Your First Channel
 
+"Pairing" is the owner approval step.
 
+Telegram: Search for @BotFather, create a /newbot, and get the token.
 
-curl -fsSL https://molt.bot/install.sh | bash
+Approve in terminal: moltbot pairing approve telegram <CODE>
 
-Alternatively if you prefer npm:
+WhatsApp: When prompted, a QR code will appear in your terminal. Scan it using WhatsApp > Settings > Linked Devices.
 
+Discord: Create an app at the Discord Developer Portal, get the Bot Token, and use the OAuth2 URL to invite it.
 
+🧩 Step 5: Configure Skills and Hooks
 
-npm install -g moltbot
+Moltbot comes with built-in skills (GitHub, Notion, Slack, Weather). You can add more like spotify-player or openai-image-gen.
 
-Note: Here in the screenshot you would see the name clawdbot because clawdbot had to change its name to Moltbot due to Anthropic (Claude) intervention. I had installed and tested it before this clause raised by Anthropic.
+Recommended Hooks:
 
+session-memory: Saves context automatically.
 
+boot-md: Runs BOOT.md on startup.
 
-Minimize image
+command-logger: Logs events for auditing.
 
-Edit image
+The installer automatically configures Systemd Lingering to keep the bot running after you log out.
 
-Delete image
+🐣 Step 6: "Hatch" Your Bot
 
+Hatch in TUI (Recommended): Type moltbot hatch. This launches the terminal interface immediately. It will send a "Wake up, my friend!" message to start the session.
 
+Web Dashboard: Accessible at http://<YOUR-IP>:18789.
 
-Clawdbot/Moltbot Starting up
+Ensure Port 18789 is open in your AWS Security Group (Custom TCP).
 
-3d. Model to chose:
+Use the full URL with the ?token=... provided in the terminal for security.
 
+💾 Step 7: Automated Backups (Highly Recommended)
 
+Create a private GitHub repo to store your moltbot.json and MEMORY.md.
 
-For everyday tasks use MiniMax M2.1: Go to Account > Coding Plan > Get API Key. Under Starter plan, they cost $10 Monthly, and $100 for yearly plan (for 100 prompts per 5 hours).
+7a. Setup Script
 
+Create ~/backup_moltbot.sh:
 
-
-As per Moltbot, Anthropic Pro/Max (100/200) + Opus 4.5 recommended for long‑context strength and better prompt‑injection resistance.
-
-
-
-3e. Channel Setup (Pick Your Messaging App)
-
-
-
-Start with one: Telegram (easiest), Discord, or WhatsApp.
-
-
-
-The wizard guides you - follow prompts.
-
-
-
-Step 4: Connect Your First Channel
-
-
-
-Pairing” is Moltbot’s explicit owner approval step. It is used in two places: DM pairing (who is allowed to talk to the bot), and Node pairing (which devices/nodes are allowed to join the gateway network).
-
-
-
-In Telegram, search for search for @BotFather > Type /newbot > follow to get token. You need to approve the pairing by providing your code in the terminal: moltbot pairing approve telegram <CODE>
-
-
-
-For WhatsApp, when the wizard prompts for WhatsApp, it will show a QR code in your terminal: Open WhatsApp on your phone > Go to Settings → Linked Devices → Link a Device > Scan the QR code
-
-
-
-For Discord, Go to discord.com/developers/applications > Click "New Application" and give it a name > Go to the "Bot" section on the left > Click "Add Bot" and copy the token > Paste the token into the Moltbot wizard > Use the OAuth2 URL generator to invite the bot to your server
-
-
-
-Step 5: Configure Skills and Enable hooks
-
-
-
-Minimize image
-
-Edit image
-
-Delete image
-
-
-
-Clawdbot/Moltbot Skills
-
-As a first time user, you will be prompted that there are some missing skills. Skills for example, Github, mcporter, notion, slack, weather are already installed. You can install other skills such as spotify-player, summarize, nano-banana-pro, openai-image-gen.
-
-
-
-You dont need to install everything now. After the setup, just chat with your bot and it would be done !
-
-
-
-Enable hook like session-memory to save context to memory when a new command is issued. I recommend doing this now. Hooks are "event-driven" scripts that automate housekeeping tasks without manual intervention.
-
-
-
-Other hooks are e.g. boot-md (Run BOOT.md on gateway startup) and command-logger (Log all command events to a centralized audit file).
-
-
-
-During the setup on the AWS EC2 instance, Moltbot automatically configures two critical background features to ensure the bot remains stable and reachable:
-
-
-
-Systemd Lingering: The installer automatically enables "lingering" for the server user. On Linux, the system typically kills all background processes when a user logs out of their terminal. Lingering tells the server to keep the bot's session alive even after the user disconnects.
-
-
-
-Background Gateway Service: It installs a systemd user service. This ensures that the core communication hub of the bot starts automatically and runs as a professional background application.
-
-
-
-Step 6: "Hatch" your Bot
-
-
-
-You are at the very last step!
-
-
-
-6a. Hatch in TUI (Recommended)
-
-
-
-What it is: This will launch the Terminal User Interface directly in your current window.
-
-
-
-Why choose it: It’s the fastest way to start talking to your bot. It will send a "Wake up, my friend!" message to initialize the session. You can configure your bot's personality and instructions directly here.
-
-
-
-6b. Other Options: Accessing the Web Dashboard (Control UI)
-
-
-
-What it is: This option provides a URL to access the Control UI, a graphical dashboard used to manage your bot’s sessions, settings, and skills visually.
-
-
-
-Accessing from a Remote Server: By default, the installer provides a link using 127.0.0.1:18789 (localhost). Since your bot is running on a remote cloud server, this link will not work directly in your local browser.
-
-
-
-To access it, you must:
-
-
-
-Replace the Address: Swap 127.0.0.1 with your server’s Public IP Address (e.g.,
-
-
-
-Open the Firewall Port: Ensure that Port 18789 is open in your server’s firewall or Security Group settings (Allowing "Custom TCP" traffic for Port 18789).
-
-
-
-Use the Token: For security, you should use the full link provided in your terminal which includes your unique ?token=... string.
-
-
-
-My Recommendation: Choose "Hatch in TUI". It’s the most satisfying way to finish the install because you’ll see the bot come to life immediately in your terminal.
-
-
-
-Thats it, Congratulations. Its done ! Now start interacting with it via your channel (telegram, whatsapp, or discord). 
-
-
-
-Step 7: Backups - Optional, but highly recommended
-
-
-
-Use Github and create a private repo and sync your config files. Then use a Linux cron job to sync data every night.
-
-
-
-But firstly, if you have not enabled hooks, then ask your bot about .MEMORY.md and moltbot.json files
-
-
-
-7a. Initialize the Local Repository:
-
-
-
-mkdir -p ~/moltbot-backup
-
+#!/bin/bash
 cd ~/moltbot-backup
-
-git init
-
-git remote add origin https://github.com/YOUR\_USERNAME/YOUR\_PRIVATE\_REPO.git
-
-git branch -M main
-
-7b. Create the Automation Script
-
-
-
-Create a bash script (backup\_moltbot.sh) in your home directory. This script acts as the "Worker" that handles the copy, the push, and the cleanup.
-
-
-
-\# From your home directory (~)
-
-cat << 'EOF' > ~/backup\_moltbot.sh
-
-\#!/bin/bash
-
-\# 1. Sync latest data from hidden system folders to backup folder
-
-cd ~/moltbot-backup
-
-\# Sync latest data (Checks both new and legacy folders)
-
+# Sync latest data
 cp ~/.moltbot/moltbot.json ./moltbot.json 2>/dev/null || cp ~/.clawdbot/clawdbot.json ./moltbot.json
-
-
-
-\# The "Universal" Memory Copy
-
 cp ~/molt/MEMORY.md ./MEMORY.md 2>/dev/null || cp ~/clawd/MEMORY.md ./MEMORY.md
 
-
-
-\# 2. Push to GitHub
-
+# Push to GitHub
 git add .
-
 git commit -m "Automated backup"
-
 git push origin main
 
+# Cleanup old session logs (>7 days)
+[ -d ~/.moltbot/agents/main/sessions/ ] && find ~/.moltbot/agents/main/sessions/ -name "*.json" -type f -mtime +7 -delete
 
 
-\# 3. CLEANUP: Delete raw session JSONs older than 7 days 
+7b. Schedule with Cron
 
-\# We check BOTH paths to ensure no "Directory not found" errors
+Run crontab -e and add this line to backup every day at 3 AM:
 
-\[ -d ~/.moltbot/agents/main/sessions/ ] \&\& find ~/.moltbot/agents/main/sessions/ -name "\*.json" -type f -mtime +7 -delete
-
-\[ -d ~/.clawdbot/agents/main/sessions/ ] \&\& find ~/.clawdbot/agents/main/sessions/ -name "\*.json" -type f -mtime +7 -delete
-
-EOF
+0 3 * * * /home/ubuntu/backup_moltbot.sh >> /home/ubuntu/backup.log 2>&1
 
 
+📧 Step 8: Configure Google Workspace (Gmail, Calendar, Drive)
 
-\# Make it executable
+Google Cloud Console: Create a project named "Moltbot".
 
-chmod +x ~/backup\_moltbot.sh
+APIs: Enable Gmail API, Google Drive API, and Google Calendar API.
 
-7c. Create the Automation Script
+OAuth Consent: Set to "External" and add your email as a Test User.
 
+Credentials: Create "OAuth client ID" (Desktop app).
 
+Download JSON: Save as client_secret.json.
 
-(crontab -l 2>/dev/null; echo "0 3 \* \* \* /home/ubuntu/backup\_moltbot.sh >> /home/ubuntu/backup.log 2>\&1") | crontab -
+Transfer to Server:
 
-This will run a cron job every day at 3 AM to push memory to Github
-
-
-
-SECURITY FIRST: Always ensure your GitHub repository is PRIVATE
-
+scp -i "moltbot-key.pem" client_secret.json ubuntu@<your-public-ip>:~/
 
 
-Step 8: How to configure GMAIL, Calendar, and Drive:
-
-
-
-Create a Project: Go to Google Cloud Console, click the "Select a Project" dropdown at the top, and click New Project. Name it something like "Moltbot".
-
-
-
-Enable APIs: In the search bar at the top, search for and Enable these three individually: Gmail API, Google Drive API, and Google Calendar API
-
-
-
-OAuth Consent Screen: Go to APIs \& Services > OAuth consent screen. Choose External (unless you have a Google Workspace organization). Fill in only the required fields (App name, support email, developer email). Crucial: While in "Testing" mode, add your own Gmail address as a Test User.
-
-
-
-Now, Create the "Key" (OAuth Client ID)
-
-
-
-Go to APIs \& Services > Credentials.
-
-
-
-Click Create Credentials -> OAuth client ID.
-
-
-
-Application type: Choose Desktop app.
-
-
-
-Name it "Moltbot Key" and click Create.
-
-
-
-A box will appear. Click Download JSON. Rename this file to client\_secret.json on your computer.
-
-
-
-Move the Key to your AWS Server:
-
-
-
-\# Run this from YOUR computer's terminal (not inside the AWS SSH session)
-
-scp -i "moltbot-key.pem" client\_secret.json ubuntu@<your-AWS-public-ip>:~/
-
-Now comes the fun part, just prompt your bot that you have configured and provide the location of your JSON file. Then see the magic. It will do everything and would prompt you in case it needs anything, and you are all set !
-
-
+Activate: Tell Moltbot: "I have uploaded client_secret.json, please configure my Google Workspace skills."
 
 What's Next?
 
+Teach it: Tell the bot about your preferences so it populates its memory.
 
+Voice: Add Elevenlabs keys to make it talk to you!
 
-Teach it about yourself - Tell it about your preferences, so that it keeps on storing things about you in its memory.
-
-
-
-Get more skills - Just ask it to get skills, and it will get it. e.g. Provide your Elevenlabs keys and make it talk to you !
-
+Expand: Ask it to "get skills" whenever you need new functionality.
